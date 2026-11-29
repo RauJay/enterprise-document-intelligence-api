@@ -23,3 +23,11 @@ class DocumentFileTest(unittest.TestCase):
             result = get_contents_for_files(directory)
 
         self.assertEqual(result, {"good.txt": "Hello"})
+
+    def test_checks_empty_file_runs(self):
+        with tempfile.TemporaryDirectory() as tmp_dir:
+            empty_file = Path(tmp_dir) / "access.txt"
+            empty_file.write_text("", encoding="utf-8")
+
+            result = get_contents_for_files(empty_file)
+            self.assertEqual(result, {})

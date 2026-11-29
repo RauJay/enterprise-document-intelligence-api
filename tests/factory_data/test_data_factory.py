@@ -4,7 +4,7 @@ from logger import Logger
 
 class TestDataFactory:
     @staticmethod
-    def document_lines(**overrides) -> list[str]:
+    def document_lines(removal_list=[],**overrides) -> list[str]:
         fields = {
             "requester": "Alex",
             "department": "Engineering",
@@ -14,6 +14,9 @@ class TestDataFactory:
             "business justification": "Release support",
         }
         fields.update(overrides)
+
+        for key in removal_list or []:
+            fields.pop(key, None)
 
         return [
             f"{key} : {value}"
