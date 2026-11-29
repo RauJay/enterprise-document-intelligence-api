@@ -1,5 +1,6 @@
 from logger import FileLogger
 from document_parser import parse_document, get_contents_for_files, validate_document_fields
+from pathlib import Path
 
 # def get_field(key, look_up):
 #     return look_up.get(key.lower())
@@ -7,7 +8,7 @@ from document_parser import parse_document, get_contents_for_files, validate_doc
 def main():
     logger = FileLogger("warnings.log")
     documents = []
-    contents_dict = get_contents_for_files("documents")
+    contents_dict = get_contents_for_files(Path("documents"))
     for content in contents_dict:
         document = parse_document(contents_dict[content].split("\n"), content, logger)
         print(f"{content}, {document}\n")

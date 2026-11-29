@@ -3,7 +3,7 @@ import logging
 
 class Logger(ABC):
     @abstractmethod
-    def warning(self, document_filename, line_number):
+    def warning(self, document_filename, line_number, duplicate=False):
         pass
 
 class FileLogger(Logger):
