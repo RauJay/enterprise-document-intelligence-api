@@ -1,0 +1,55 @@
+# Enterprise Document Intelligence API
+
+A small Python application that reads access-request documents from `documents/`,
+parses their fields, and reports missing information. Warnings are written to
+`warnings.log`.
+
+## Requirements
+
+- Git
+- Python 3.12 or newer
+
+The application and tests use only the Python standard library; no dependency
+installation is needed.
+
+## Clone and set up
+
+```shell
+git clone https://github.com/RauJay/enterprise-document-intelligence-api.git
+cd enterprise-document-intelligence-api
+```
+
+Create and activate a virtual environment.
+
+**Windows (PowerShell):**
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+```
+
+**macOS/Linux:**
+
+```shell
+python3.12 -m venv .venv
+source .venv/bin/activate
+```
+
+## Run the application
+
+Run this from the repository root so the application can find `documents/`:
+
+```shell
+python main.py
+```
+
+The program prints parsed documents and validation results. It appends warnings
+to `warnings.log`.
+
+## Run the tests
+
+From the repository root, run:
+
+```shell
+python -m unittest discover -s tests -v
+```

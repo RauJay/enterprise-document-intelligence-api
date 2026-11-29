@@ -1,0 +1,68 @@
+import unittest
+from document_parser import parse_document, validate_document_fields, REQUIRED_FIELDS
+from factory_data.test_data_factory import TestDataFactory
+
+class PraseDocumentTests(unittest.TestCase):
+    def test_parses_documents_fields(self):
+        lines = TestDataFactory.document_lines(
+            requester="Jane Doe",
+            access = "Read only"
+        )
+
+        logger = TestDataFactory.logger()
+        document = parse_document(lines, "access.txt", logger)
+
+        self.assertEqual(document["requester"], "Jane Doe")
+        self.assertEqual(document["access"], "Read only")
+
+        logger.warning.assert_not_called()
+
+    def test_reports_documents_fields(self):
+        lines = TestDataFactory.document_lines(
+            Requester="Jane Doe",
+            access = "Read only"
+        )
+
+        logger = TestDataFactory.logger()
+
+        document = parse_document(lines, "access.txt", logger)
+
+        self.assertNotEqual(document["requester"], "Jane Doe")
+
+        logger.warning.assert_called_once_with("access.txt", line_number=7, duplicate=True)
+
+    def test_reports_documents_malformed_lines(self):
+        logger = TestDataFactory.logger()
+        document = parse_document(["Malformed lines"], "access.txt", logger)
+
+        logger.warning.assert_called_once_with(document_filename="access.txt", line_number=1)
+
+    def test_returns_complete_document_message(self):
+        parsed_document = TestDataFactory.document_fields()
+
+        result = validate_document_fields(parsed_document)
+
+        self.assertEqual(result, TestDataFactory.validation_message("comp"))
+        
+
+    def test_returns_fields_missing_message(self):
+        missing = ["requester"]
+        parsed_document = TestDataFactory.document_fields(missing)
+
+        result = validate_document_fields(parsed_document)
+
+        self.assertEqual(result, TestDataFactory.validation_message("msng_flds", missing))
+        self.assertNotEqual(parsed_document.keys(), REQUIRED_FIELDS)
+
+    def test_returns_missing_details_message(self):
+        missing = ["requester"]
+        parse_document = TestDataFactory.document_fields(requester="")
+
+        result = validate_document_fields(parse_document)
+
+        self.assertEqual(result, TestDataFactory.validation_message("msng_dtls", missing))
+
+
+if __name__ == "__main__":
+    unittest.main() 
+   

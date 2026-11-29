@@ -47,7 +47,7 @@ def parse_document(content: list[str], file_name: str, logger: Logger) -> dict[s
             keyVal[key] =  value.strip() or ""
             field_tracker.add(key)
         elif separator and key and key in field_tracker:
-            logger.warning(file_name, count, duplicate=True)
+            logger.warning(file_name, line_number=count, duplicate=True)
         elif line.strip():
             logger.warning(document_filename=file_name, line_number=count)
 
