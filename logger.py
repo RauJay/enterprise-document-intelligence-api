@@ -3,7 +3,10 @@ import logging
 
 class Logger(ABC):
     @abstractmethod
-    def warning(self, document_filename, line_number):
+    def warning(self, 
+                document_filename: str, 
+                line_number: int, 
+                duplicate: bool=False) -> None:
         pass
 
 class FileLogger(Logger):
@@ -19,7 +22,7 @@ class FileLogger(Logger):
            handler.setFormatter(logging.Formatter("%(levelname)s: %(message)s"))
            self.logger.addHandler(handler)
 
-    def warning(self, document_filename, line_number, duplicate=False):
+    def warning(self, document_filename: str, line_number: int, duplicate: bool=False) -> None:
         if duplicate:
             self.logger.warning("Duplicate key at %s in %s", line_number, document_filename)
         else:
