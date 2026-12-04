@@ -54,6 +54,6 @@ class FileLoggerTests(unittest.TestCase):
         self.assertIn("first_file.txt", first_path.read_text(encoding="utf-8"))
         self.assertIn("second_file.txt", second_path.read_text(encoding="utf-8"))
 
-
+    
 if __name__ == "__main__":
     unittest.main()
