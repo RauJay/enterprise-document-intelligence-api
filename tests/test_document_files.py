@@ -29,5 +29,5 @@ class DocumentFileTest(unittest.TestCase):
             empty_file = Path(tmp_dir) / "access.txt"
             empty_file.write_text("", encoding="utf-8")
 
-            result = get_contents_for_files(empty_file)
-            self.assertEqual(result, {})
+            result = get_contents_for_files(Path(tmp_dir))
+            self.assertEqual(result, {"access.txt":""})

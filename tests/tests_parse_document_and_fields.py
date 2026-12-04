@@ -66,10 +66,17 @@ class PraseDocumentTests(unittest.TestCase):
         self.assertEqual(result, TestDataFactory.validation_message("msng_dtls", missing))
 
     def test_double_colon_in_field_should_work(self):
-        parsed_document = TestDataFactory.document_fields(duration="02:30 hrs")
 
-        result = validate_document_fields(parsed_document)
+        logger = TestDataFactory.logger()
+        parsed_document = TestDataFactory.document_lines(**{
+        "duration": "02:30 hrs",
+        "business justification": "requires access to system:component",
+        })
 
+        parsed_result = parse_document(parsed_document,"access.txt", logger)
+        result = validate_document_fields(parsed_result)
+
+        self.assertEqual(parsed_result["business justification"], "requires access to system:component")
         self.assertEqual(result, TestDataFactory.validation_message("comp"))
 
     def test_parsing_two_documents_with_same_fields_dont_mix(self):
