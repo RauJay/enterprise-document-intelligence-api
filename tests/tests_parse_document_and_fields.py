@@ -2,7 +2,7 @@ import unittest
 import tempfile
 from pathlib import Path
 
-from document_parser import parse_document, validate_document_fields, REQUIRED_FIELDS
+from document_parser import parse_document, validate_document_fields, REQUIRED_FIELDS, get_contents_for_files
 from factory_data.test_data_factory import TestDataFactory
 
 class PraseDocumentTests(unittest.TestCase):
@@ -98,6 +98,19 @@ class PraseDocumentTests(unittest.TestCase):
         self.assertNotEqual(parsed_doc1["requester"], parsed_doc2["requester"])
         self.assertNotIn("resource", parsed_doc1)
         self.assertIn("resource", parsed_doc2)
+
+    def test_checks_empty_file_runs(self):
+        logger = TestDataFactory.logger()
+        with tempfile.TemporaryDirectory() as tmp_dir:
+            key = "access.txt"
+            empty_file = Path(tmp_dir) / key
+            empty_file.write_text("", encoding="utf-8")
+            parsed_doc = get_contents_for_files(Path(tmp_dir))
+            parsed_result = parse_document(parsed_doc[key].split("\n"), key, logger)
+            result = validate_document_fields(parsed_result)   
+
+            self.assertEqual(parsed_doc, {key:""})
+            self.assertEqual(result, TestDataFactory.validation_message("msng_flds", REQUIRED_FIELDS))
         
 
 if __name__ == "__main__":
