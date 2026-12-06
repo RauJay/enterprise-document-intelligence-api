@@ -53,3 +53,13 @@ From the repository root, run:
 ```shell
 python -m unittest discover -s tests -v
 ```
+
+## Run the API locally
+
+From the repository root, activate the virtual environment and install dependencies:
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+
+python -m uvicorn api.api:app --reload

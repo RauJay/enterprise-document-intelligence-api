@@ -5,3 +5,11 @@ parse_documents.
 
 Diagnosis: Indentified during review.
 Fix: Refactored the test to now pass through core processing logic.
+
+# Week 2
+**Day 8**
+ASGI/server
+hosts a socket or a listener on the machine it's being setup
+python -m uvicorn api.api:app --reload command used to invoke a server which now lets FASTAPI handle the request further
+FastAPI
+creates a routing object to route inbound requests to an endpoint
