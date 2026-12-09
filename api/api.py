@@ -1,5 +1,5 @@
 from fastapi import FastAPI
-from api.models.outbound.health_response import HealthResponse
+from api.models.health_models import HealthResponse
 
 app = FastAPI()
 
