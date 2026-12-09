@@ -15,3 +15,8 @@ hosts a socket or a listener on the machine it's being setup
 python -m uvicorn api.api:app --reload command used to invoke a server which now lets FASTAPI handle the request further
 FastAPI
 creates a routing object to route inbound requests to an endpoint
+
+**Day 9**
+why a structurally valid request can still contain an incomplete document?
+Pydantic model validation ensures data is of expcted shape and type it doesn't
+enforce constraint on document_text missing fields this would be business responsbility hence the response model depicts these details
