@@ -11,9 +11,9 @@ logger = FileLogger("Errors.log")
 def health():
     return HealthResponse(status="ok")
 
-@app.post("/document/parse")
+@app.post("/documents/parse")
 def document_praser(input: DocumentParseRequest) -> DocumentParseResponse:
-    parsed_result = parse_document(input.document_text, input.filename or "unnamed", logger)
+    parsed_result = parse_document(input.document_text.strip().split("\n"), input.filename or "unnamed", logger)
     result = validate_document_fields(parsed_result)
     return DocumentParseResponse(filename=input.filename or "unnamed",
                                  extracted_fields=parsed_result,
