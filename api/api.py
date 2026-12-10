@@ -1,8 +1,21 @@
+from document_parser import parse_document, validate_document_fields
 from fastapi import FastAPI
 from api.models.health_models import HealthResponse
+from api.models.document_models import DocumentParseRequest, DocumentParseResponse
+from logger import FileLogger
 
 app = FastAPI()
+logger = FileLogger("Errors.log")
 
 @app.get("/health")
 def health():
     return HealthResponse(status="ok")
+
+@app.post("/document/parse")
+def document_praser(input: DocumentParseRequest) -> DocumentParseResponse:
+    parsed_result = parse_document(input.document_text, input.filename or "unnamed", logger)
+    result = validate_document_fields(parsed_result)
+    return DocumentParseResponse(filename=input.filename or "unnamed",
+                                 extracted_fields=parsed_result,
+                                 is_complete="complete" in result.lower(),
+                                 completeness_message=result)
