@@ -20,3 +20,8 @@ creates a routing object to route inbound requests to an endpoint
 why a structurally valid request can still contain an incomplete document?
 Pydantic model validation ensures data is of expcted shape and type it doesn't
 enforce constraint on document_text missing fields this would be business responsbility hence the response model depicts these details
+
+**Day 11**
+Explain why HTTP 4xx and 5xx have different meanings.
+4xx generally denotes that the user is not interacting with end point properly i.e not a legible user etc
+5xx denotes our systems were incapble to process the request.

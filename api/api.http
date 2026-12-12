@@ -20,3 +20,43 @@ Content-Type: application/json
   "filename": "incomplete.txt",
   "document_text": "Requester: Jane Doe\nDepartment: Finance"
 }
+
+### 
+POST {{baseUrl}}/documents/parse
+Content-Type: application/json
+
+{
+  "document_text": ""
+}
+
+### Fails with 422 Unprocessable Entity upon missing document_text
+POST {{baseUrl}}/documents/parse
+Content-Type: application/json
+
+{
+  "filename": "incomplete.txt"
+}
+
+### Fails with 422 Unprocessable Entity upon missing document_text
+POST {{baseUrl}}/documents/parse
+Content-Type: application/json
+
+{
+}
+
+### Invalid
+POST {{baseUrl}}/documents/parse
+Content-Type: application/json
+
+{
+  "document_text": null
+}
+
+### Invalid
+POST {{baseUrl}}/documents/parse
+Content-Type: application/json
+
+{
+  "document_text": 123
+}
+
