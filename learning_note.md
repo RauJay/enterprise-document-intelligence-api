@@ -29,3 +29,11 @@ Explain why HTTP 4xx and 5xx have different meanings.
 **Day 12**
 Direct function test is used to test core buiness logic.
 API tests to validate API behaves as expeceted without needing a server.
+
+**Day 14**
+Diagnosed: Code review
+Filelogger use load creating a file handler with OS which is crtical resource which was fixed using Depedency injecting it using Depends of FastAPI
+
+Request is made by the client with necessary details which is first
+validated by Pydantic model validators after which FastAPI's end points
+process the request using parser which is the core component

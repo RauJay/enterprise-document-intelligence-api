@@ -51,7 +51,7 @@ to `warnings.log`.
 From the repository root, run:
 
 ```shell
-python -m unittest discover -s tests -v
+python -m unittest discover -s tests -p "test*.py" -v
 ```
 
 ## Run Api tests
@@ -69,3 +69,31 @@ From the repository root, activate the virtual environment and install dependenc
 python -m pip install -r requirements.txt
 
 python -m uvicorn api.api:app --reload
+
+## Sample API request and response
+
+Send a `POST` request to:
+
+```text
+http://127.0.0.1:8000/documents/parse
+
+Request Json:
+{
+  "filename": "access-request.txt",
+  "document_text": "Requester: Jane Doe\nDepartment: Finance\nResource: ERP\nAccess: Read\nDuration: 30 days\nBusiness Justification: Monthly reporting"
+}
+
+Response Json:
+{
+  "filename": "access-request.txt",
+  "extracted_fields": {
+    "requester": "Jane Doe",
+    "department": "Finance",
+    "resource": "ERP",
+    "access": "Read",
+    "duration": "30 days",
+    "business justification": "Monthly reporting"
+  },
+  "is_complete": true,
+  "completeness_message": "Document is complete"
+}
