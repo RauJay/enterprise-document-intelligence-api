@@ -20,3 +20,41 @@ Content-Type: application/json
   "filename": "incomplete.txt",
   "document_text": "Requester: Jane Doe\nDepartment: Finance"
 }
+
+### An empty document_text is accepted
+POST {{baseUrl}}/documents/parse
+Content-Type: application/json
+
+{
+  "document_text": ""
+}
+
+### Fails with 422 Unprocessable Entity upon missing document_text
+POST {{baseUrl}}/documents/parse
+Content-Type: application/json
+
+{
+  "filename": "incomplete.txt"
+}
+
+### Fails with 422 Unprocessable Entity upon missing request body
+POST {{baseUrl}}/documents/parse
+Content-Type: application/json
+{}
+
+### Invalid input document_text is rejected with 422
+POST {{baseUrl}}/documents/parse
+Content-Type: application/json
+
+{
+  "document_text": null
+}
+
+### Invalid input document_text is rejected with 422
+POST {{baseUrl}}/documents/parse
+Content-Type: application/json
+
+{
+  "document_text": 123
+}
+
