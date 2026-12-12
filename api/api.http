@@ -58,3 +58,11 @@ Content-Type: application/json
   "document_text": 123
 }
 
+### duplicate feilds only 1st one gets preserved
+POST {{baseUrl}}/documents/parse
+Content-Type: application/json
+
+{
+  "filename": "access-request.txt",
+  "document_text": "Requester: Jane Doe\nDepartment: Finance\nResource: ERP\nAccess: Read\nDuration: 30 days\nBusiness Justification: Monthly reporting\nDepartment: HR"
+}
