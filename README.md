@@ -54,6 +54,12 @@ From the repository root, run:
 python -m unittest discover -s tests -v
 ```
 
+## Run Api tests
+
+```shell
+python -m unittest tests.api.test_api -v
+```
+
 ## Run the API locally
 
 From the repository root, activate the virtual environment and install dependencies:

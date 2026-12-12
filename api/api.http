@@ -21,7 +21,7 @@ Content-Type: application/json
   "document_text": "Requester: Jane Doe\nDepartment: Finance"
 }
 
-### An empty document_text is accepted
+### An empty document_text is is returned as incomplete
 POST {{baseUrl}}/documents/parse
 Content-Type: application/json
 
@@ -37,7 +37,7 @@ Content-Type: application/json
   "filename": "incomplete.txt"
 }
 
-### Fails with 422 Unprocessable Entity upon missing request body
+### Fails with 422 Unprocessable Entity upon empty json object
 POST {{baseUrl}}/documents/parse
 Content-Type: application/json
 {}
