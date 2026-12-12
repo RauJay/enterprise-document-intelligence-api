@@ -67,8 +67,8 @@ From the repository root, activate the virtual environment and install dependenc
 ```powershell
 .\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
-
 python -m uvicorn api.api:app --reload
+```
 
 ## Sample API request and response
 
