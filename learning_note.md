@@ -25,3 +25,7 @@ enforce constraint on document_text missing fields this would be business respon
 Explain why HTTP 4xx and 5xx have different meanings.
 4xx generally denotes that the user is not interacting with end point properly i.e not a legible user etc
 5xx denotes our systems were incapble to process the request.
+
+**Day 12**
+Direct function test is used to test core buiness logic.
+API tests to validate API behaves as expeceted without needing a server.
